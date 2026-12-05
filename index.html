@@ -4,110 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#fdf1f4">
+<meta name="theme-color" content="#f8f4ec">
 <title>Comparte tus fotos · Nuestra boda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --rose:#f7d6df; --rose-deep:#e9a9ba; --peach:#fde3d3; --mint:#d6efe3;
-    --lavender:#e4dcf6; --sky:#d9ebf7; --cream:#fffaf6; --ink:#6b5560; --ink-soft:#9b8790;
+    --paper:#f8f4ec; --paper2:#efe7d8; --gold:#b08d4a; --gold-light:#d8bb7c; --gold-dark:#8f6f35;
+    --brown:#3d3123; --ink:#4a3f33; --ink-soft:#8a7d6b; --sage:#8fae9c; --sage-soft:#dfe9e2; --peach:#f0d9c6; --terra:#c99a7a;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;min-height:100%}
   body{
-    font-family:'Quicksand',system-ui,sans-serif; color:var(--ink);
+    font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:18px; color:var(--ink);
     background:
-      radial-gradient(circle at 10% 8%, var(--rose) 0, transparent 38%),
-      radial-gradient(circle at 92% 12%, var(--lavender) 0, transparent 36%),
-      radial-gradient(circle at 85% 92%, var(--mint) 0, transparent 38%),
-      radial-gradient(circle at 8% 90%, var(--peach) 0, transparent 38%),
-      var(--cream);
+      radial-gradient(circle at 92% 6%, rgba(240,217,198,.9) 0, transparent 34%),
+      radial-gradient(circle at 4% 96%, rgba(240,217,198,.8) 0, transparent 32%),
+      radial-gradient(circle at 80% 80%, rgba(223,233,226,.7) 0, transparent 30%),
+      var(--paper);
     background-attachment:fixed;
-    display:flex; justify-content:center; padding:max(20px,env(safe-area-inset-top)) 16px 32px;
+    display:flex; justify-content:center; padding:max(18px,env(safe-area-inset-top)) 14px 32px;
+  }
+  /* textura de papel */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;opacity:.5;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .33 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .card{
-    width:100%; max-width:440px; background:rgba(255,255,255,.78);
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,.9); border-radius:32px;
-    box-shadow:0 18px 50px rgba(200,150,170,.22); padding:30px 24px 26px; text-align:center;
-    align-self:flex-start; margin-top:8px;
+    position:relative; width:100%; max-width:440px; background:rgba(252,249,242,.86);
+    border:1px solid rgba(176,141,74,.38); border-radius:26px;
+    box-shadow:0 18px 50px rgba(120,95,50,.16); padding:34px 24px 28px; text-align:center;
+    align-self:flex-start; margin-top:6px;
   }
-  .monogram{font-size:30px;line-height:1;margin-bottom:6px}
-  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:38px;line-height:1.05;margin:4px 0 4px;color:#7a5a68}
-  h1 em{font-style:italic;color:var(--rose-deep);font-weight:500}
-  .date{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 18px}
-  p.lead{margin:0 0 20px;font-size:15.5px;line-height:1.55;color:var(--ink)}
+  .card::before{ /* marco interior fino */
+    content:"";position:absolute;inset:8px;border:1px solid rgba(176,141,74,.28);border-radius:19px;pointer-events:none
+  }
+  .corner{position:absolute;width:58px;height:58px;pointer-events:none;opacity:.85}
+  .corner.tl{top:14px;left:14px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);border-top-left-radius:16px}
+  .corner.br{bottom:14px;right:14px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);border-bottom-right-radius:16px}
+  .corner::after{content:"";position:absolute;width:6px;height:6px;background:var(--terra);transform:rotate(45deg);border-radius:1px}
+  .corner.tl::after{top:-4px;left:-4px}.corner.br::after{bottom:-4px;right:-4px}
+
+  .logo{width:64px;margin:0 auto 2px}
+  .logo svg{width:100%;display:block}
+  .kicker{font-family:'Pinyon Script',cursive;font-weight:400;font-size:30px;color:var(--gold);margin:0;line-height:1}
+  h1{
+    font-family:'Pinyon Script',cursive;font-weight:400;font-size:56px;line-height:1.15;margin:2px 0 0;
+    background:linear-gradient(100deg,#3d3123 5%,#8f6f35 48%,#a8843f 75%,#6e5527 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    padding:4px 6px 8px;
+  }
+  h1 .y{font-family:'Cormorant SC',serif;font-size:26px;font-weight:600;letter-spacing:.1em;-webkit-text-fill-color:var(--brown);color:var(--brown);margin:0 6px;vertical-align:middle}
+  .date{display:flex;align-items:center;gap:12px;margin:2px 4px 20px;font-family:'Cormorant SC',serif;font-weight:600;letter-spacing:.26em;font-size:17px;color:var(--brown)}
+  .date i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,var(--sage))}
+  .date i:last-child{background:linear-gradient(270deg,transparent,var(--sage))}
+  p.lead{margin:0 0 20px;font-size:19px;line-height:1.4;color:var(--ink);font-weight:600}
   .screen{display:none;animation:fade .35s ease}
   .screen.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
   .pick{
-    border:2px dashed var(--rose-deep); background:#fff6f8; color:var(--ink);
-    border-radius:22px; padding:18px 8px; font:inherit; font-weight:600; font-size:14.5px; cursor:pointer;
+    border:1.5px dashed var(--gold); background:#fbf6ea; color:var(--brown);
+    border-radius:20px; padding:16px 8px; font:inherit; font-family:'Cormorant SC',serif; font-weight:600; font-size:16px; letter-spacing:.04em; cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s;
   }
-  .pick:nth-child(2){border-color:#a9c9e6;background:#f3f9fe}
+  .pick:nth-child(2){border-color:var(--sage);background:#f1f6f2}
   .pick:active{transform:scale(.97)}
-  .pick .ico{font-size:30px}
+  .pick svg{width:34px;height:34px;stroke:var(--gold-dark);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .pick:nth-child(2) svg{stroke:#5f8571}
 
   input[type=text]{
-    width:100%; border:1.5px solid #f0dfe5; background:#fff; border-radius:16px; padding:13px 16px;
-    font:inherit; font-size:15px; color:var(--ink); text-align:center; outline:none; margin-bottom:16px;
+    width:100%; border:1.5px solid #e6dcc7; background:#fff; border-radius:14px; padding:12px 16px;
+    font:inherit; font-size:18px; font-weight:600; color:var(--brown); text-align:center; outline:none; margin-bottom:16px;
   }
-  input[type=text]:focus{border-color:var(--rose-deep);box-shadow:0 0 0 4px rgba(233,169,186,.2)}
+  input[type=text]::placeholder{color:#b3a68f}
+  input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(176,141,74,.16)}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
-  .thumb{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--lavender)}
+  .thumb{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--paper2);border:1px solid rgba(176,141,74,.3)}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb button{
     position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:none;
-    background:rgba(255,255,255,.92);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;
-    box-shadow:0 2px 6px rgba(0,0,0,.15)
+    background:rgba(255,255,255,.94);color:var(--brown);font-size:17px;line-height:1;cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,.18)
   }
-  .count{font-size:13.5px;color:var(--ink-soft);margin:0 0 14px;min-height:20px}
+  .count{font-size:16px;color:var(--ink-soft);margin:0 0 14px;min-height:22px}
 
   .buttons{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
   .btn{
-    border:none;border-radius:999px;padding:15px 12px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:.2s;
+    border:none;border-radius:999px;padding:14px 12px;font-family:'Cormorant SC',serif;font-weight:600;font-size:18px;letter-spacing:.08em;cursor:pointer;transition:.2s;
   }
   .btn:active{transform:scale(.97)}
-  .btn.cancel{background:#f1ecf4;color:var(--ink)}
-  .btn.send{background:linear-gradient(135deg,#f6b9c9,#f3a6bd);color:#fff;box-shadow:0 8px 20px rgba(240,150,175,.38)}
-  .btn.send:disabled{background:#eadde2;box-shadow:none;color:#fff;cursor:not-allowed}
-  .btn.again{background:linear-gradient(135deg,#bfe3d0,#a9d6c2);color:#fff;box-shadow:0 8px 20px rgba(140,200,170,.35);width:100%}
+  .btn.cancel{background:var(--paper2);color:var(--brown);border:1px solid #e0d4ba}
+  .btn.send{background:linear-gradient(135deg,#d8bb7c,#b08d4a 55%,#9a7838);color:#fff;box-shadow:0 8px 20px rgba(150,115,50,.32);text-shadow:0 1px 1px rgba(90,65,25,.25)}
+  .btn.send:disabled{background:#e6dfd0;box-shadow:none;color:#fff;text-shadow:none;cursor:not-allowed}
+  .btn.again{background:linear-gradient(135deg,#a9c6b5,#7fa28d);color:#fff;box-shadow:0 8px 20px rgba(100,140,120,.28);width:100%;text-shadow:0 1px 1px rgba(40,70,55,.25)}
 
-  .progress{height:10px;background:#f4e8ec;border-radius:99px;overflow:hidden;margin:18px 0 10px}
-  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6b9c9,#c9b8ee);border-radius:99px;transition:width .3s}
-  .error{background:#fff0ee;color:#b0584d;border-radius:14px;padding:10px 12px;font-size:14px;margin:0 0 14px;display:none}
+  .progress{height:9px;background:#ece3d0;border-radius:99px;overflow:hidden;margin:18px 0 10px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d8bb7c,#8fae9c);border-radius:99px;transition:width .3s}
+  .error{background:#fbefe7;color:#9a5a3e;border:1px solid #efd3c0;border-radius:14px;padding:10px 12px;font-size:16px;margin:0 0 14px;display:none}
 
-  .qrbox{display:inline-block;background:#fff;padding:16px;border-radius:24px;box-shadow:0 10px 30px rgba(200,150,170,.25);margin:4px 0 18px}
-  .qrbox svg,.qrbox img{display:block;width:210px;height:210px}
-  .big{font-size:56px;margin:4px 0 8px}
-  .hint{font-size:12.5px;color:var(--ink-soft);margin-top:16px;line-height:1.5}
-  .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-  .petals span{position:absolute;top:-30px;font-size:18px;opacity:.55;animation:fall linear infinite}
-  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.petals{display:none}.screen{animation:none}}
+  .qrbox{display:inline-block;background:#fff;padding:16px;border-radius:22px;border:1px solid rgba(176,141,74,.35);box-shadow:0 10px 30px rgba(120,95,50,.16);margin:4px 0 18px}
+  .qrbox svg{display:block;width:210px;height:210px}
+  .qrbox svg [fill="black"]{fill:#3d3123}
+  .big{width:74px;margin:0 auto 8px}
+  .big svg{width:100%;display:block}
+  .hint{font-size:15.5px;color:var(--ink-soft);margin-top:16px;line-height:1.4}
+
+  /* mariposas */
+  .bf .wings{transform-origin:50px 40px;animation:flap 1.1s ease-in-out infinite}
+  @keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.32)}}
+  .bf{filter:drop-shadow(0 1px 1.5px rgba(110,85,40,.45))}
+  .flock{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+  .flock .f{position:absolute;top:100%;animation:fly linear infinite;opacity:.95}
+  @keyframes fly{
+    0%{transform:translate(0,0) rotate(var(--r))}
+    25%{transform:translate(calc(var(--dx)*.35),-28vh) rotate(calc(var(--r) + 14deg))}
+    50%{transform:translate(calc(var(--dx)*-.15),-58vh) rotate(calc(var(--r) - 12deg))}
+    75%{transform:translate(calc(var(--dx)*.7),-88vh) rotate(calc(var(--r) + 10deg))}
+    100%{transform:translate(var(--dx),-125vh) rotate(var(--r))}
+  }
+  @media (prefers-reduced-motion:reduce){.flock{display:none}.screen{animation:none}.bf .wings{animation:none}}
 </style>
 </head>
 <body>
-<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="flock" id="flock" aria-hidden="true"></div>
 
 <main class="card">
-  <div class="monogram">🌸</div>
-  <h1 id="names">Tania <em>&amp;</em> Deiber</h1>
-  <p class="date" id="date">05 · 12 · 2026</p>
+  <span class="corner tl"></span><span class="corner br"></span>
+  <div class="logo" id="logo" aria-hidden="true"></div>
+  <p class="kicker">¡Nos casamos!</p>
+  <h1 id="names">Tania <span class="y">Y</span> Deiber</h1>
+  <div class="date"><i></i><span id="date">05 · DIC · 2026</span><i></i></div>
 
   <!-- PANTALLA 1: subir fotos -->
   <section class="screen active" id="s-upload">
-    <p class="lead">¡Gracias por celebrar con nosotros!<br>Comparte las fotos que tomaste hoy 💕</p>
+    <p class="lead">Gracias por celebrar con nosotros.<br>Comparte las fotos que tomaste hoy.</p>
 
     <div class="actions">
-      <button class="pick" id="btnCamera" type="button"><span class="ico">📷</span>Tomar foto</button>
-      <button class="pick" id="btnGallery" type="button"><span class="ico">🖼️</span>Elegir de la galería</button>
+      <button class="pick" id="btnCamera" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        Tomar foto
+      </button>
+      <button class="pick" id="btnGallery" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2L7 19.6"/></svg>
+        Elegir de la galería
+      </button>
     </div>
     <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
     <input type="file" id="inGallery" accept="image/*" multiple hidden>
@@ -126,7 +170,7 @@
 
   <!-- PANTALLA 2: enviando -->
   <section class="screen" id="s-sending">
-    <div class="big">💌</div>
+    <div class="big" data-bf></div>
     <p class="lead" id="sendingText">Enviando tus fotos…</p>
     <div class="progress"><i id="bar"></i></div>
     <p class="count" id="sendingCount"></p>
@@ -135,7 +179,7 @@
 
   <!-- PANTALLA 3: gracias -->
   <section class="screen" id="s-done">
-    <div class="big">🥂</div>
+    <div class="big" data-bf></div>
     <p class="lead"><strong>¡Gracias!</strong><br>Tus fotos llegaron a salvo a los novios.</p>
     <button class="btn again" id="btnAgain" type="button">Enviar más fotos</button>
   </section>
@@ -154,7 +198,7 @@
 /* ============ CONFIGURACIÓN (edita solo esta parte) ============ */
 const CONFIG = {
   names: ['Tania', 'Deiber'],            // nombres de los novios
-  date: '05 · 12 · 2026',            // fecha que se muestra
+  date: '05 · DIC · 2026',               // fecha que se muestra
   // URL de tu Apps Script (termina en /exec). Ver README paso 2.
   scriptUrl: 'https://script.google.com/macros/s/AKfycbzEjRReA4tzUEur33w-IJFnCYXRSgy2niA23Wd5_13GCGQsPKe6iRccONfERSZx_zUUGA/exec',
   maxSide: 2400,                     // las fotos se reducen a este tamaño máximo (px) para subir rápido
@@ -167,10 +211,50 @@ const $ = id => document.getElementById(id);
 let files = [];   // [{file, url}]
 let lastError = '';
 
-document.getElementById('names').innerHTML = `${esc(CONFIG.names[0])} <em>&amp;</em> ${esc(CONFIG.names[1])}`;
-document.getElementById('date').textContent = CONFIG.date;
-document.title = `Fotos de la boda de ${CONFIG.names[0]} y ${CONFIG.names[1]}`;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('names').innerHTML = `${esc(CONFIG.names[0])} <span class="y">Y</span> ${esc(CONFIG.names[1])}`;
+$('date').textContent = CONFIG.date;
+document.title = `Fotos de la boda de ${CONFIG.names[0]} y ${CONFIG.names[1]}`;
+
+/* ---- Mariposa blanca (SVG) ---- */
+function butterfly(){
+  const up = 'M50 38C42 14 14 2 7 17C2 30 22 43 50 40Z';
+  const lo = 'M50 42C30 45 15 58 24 71C33 80 47 63 50 46Z';
+  const veins = 'M49 39C38 30 24 22 12 19M49 42C36 48 28 58 25 68';
+  const wing = `<path d="${up}"/><path d="${lo}"/><path class="v" d="${veins}"/>`;
+  return `<svg class="bf" viewBox="0 0 100 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="wings" fill="#fff" stroke="#c4aa6c" stroke-width="1.4" stroke-linejoin="round">
+      <g>${wing}</g><g transform="translate(100 0) scale(-1 1)">${wing}</g>
+    </g>
+    <g fill="none" stroke="#c4aa6c" stroke-width="1" opacity=".0"></g>
+    <ellipse cx="50" cy="41" rx="2.1" ry="15" fill="#b08d4a"/>
+    <path d="M50 27C48 19 44 14 39 12M50 27C52 19 56 14 61 12" fill="none" stroke="#b08d4a" stroke-width="1.3" stroke-linecap="round"/>
+  </svg>`;
+}
+document.getElementById('logo').innerHTML = butterfly();
+document.querySelectorAll('[data-bf]').forEach(e=>e.innerHTML = butterfly());
+// veins: más sutiles
+const st = document.createElement('style');
+st.textContent = '.bf .v{fill:none;stroke:#d9c798;stroke-width:1}';
+document.head.appendChild(st);
+
+/* ---- Bandada de mariposas de fondo ---- */
+(function(){
+  const box = $('flock');
+  for (let i=0;i<8;i++){
+    const d = document.createElement('div'); d.className='f';
+    const size = 24 + Math.random()*26;
+    d.style.width = size+'px';
+    d.style.left = (Math.random()*92)+'%';
+    d.style.setProperty('--dx', ((Math.random()*160)-80)+'px');
+    d.style.setProperty('--r', ((Math.random()*50)-25)+'deg');
+    d.style.animationDuration = (22+Math.random()*20)+'s';
+    d.style.animationDelay = (-Math.random()*40)+'s';
+    d.innerHTML = butterfly();
+    d.querySelector('.wings').style.animationDuration = (0.8+Math.random()*0.7)+'s';
+    box.appendChild(d);
+  }
+})();
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -225,7 +309,6 @@ function drawQR(){
 /* ---- Compresión en el celular antes de enviar ---- */
 function compress(file){
   return new Promise(res=>{
-    // GIF y HEIC que el navegador no pueda decodificar se envían tal cual
     const img = new Image(); const url = URL.createObjectURL(file);
     img.onload = ()=>{
       let {width:w, height:h} = img; const m = Math.max(w,h);
@@ -274,6 +357,7 @@ $('btnSend').onclick = async () => {
     showError('Falta configurar la URL del Apps Script (ver README).'); return;
   }
   const queue = files.slice(); const total = queue.length; let ok = 0, fail = [];
+  lastError = '';
   show('s-sending');
   for (let i=0;i<queue.length;i++){
     $('sendingCount').textContent = `Foto ${i+1} de ${total}`;
@@ -290,17 +374,6 @@ $('btnSend').onclick = async () => {
     show('s-upload');
   } else { reset(); show('s-done'); }
 };
-
-/* ---- Pétalos decorativos ---- */
-(function(){
-  const p = $('petals'), e = ['🌸','🌷','🤍','✨','🌼'];
-  for(let i=0;i<12;i++){
-    const s=document.createElement('span'); s.textContent=e[i%e.length];
-    s.style.left=Math.random()*100+'%'; s.style.fontSize=(12+Math.random()*14)+'px';
-    s.style.animationDuration=(14+Math.random()*16)+'s'; s.style.animationDelay=(-Math.random()*20)+'s';
-    p.appendChild(s);
-  }
-})();
 </script>
 </body>
 </html>
