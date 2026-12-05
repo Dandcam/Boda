@@ -201,8 +201,11 @@ const CONFIG = {
   date: '05 · DIC · 2026',               // fecha que se muestra
   // URL de tu Apps Script (termina en /exec). Ver README paso 2.
   scriptUrl: 'https://script.google.com/macros/s/AKfycbzEjRReA4tzUEur33w-IJFnCYXRSgy2niA23Wd5_13GCGQsPKe6iRccONfERSZx_zUUGA/exec',
-  maxSide: 2400,                     // las fotos se reducen a este tamaño máximo (px) para subir rápido
-  quality: 0.88,                     // calidad JPEG (0 a 1)
+  keepOriginal: false,               // true = sube la foto original (más lento); false = optimizada y rápida
+  maxOriginalMB: 28,                 // si una foto pesa más que esto, se reduce un poco (solo ese caso)
+  maxSide: 2000,                     // tamaño máximo (px) de la foto optimizada
+  quality: 0.82,                     // calidad JPEG (0 a 1): menor = más rápido
+  parallel: 4,                       // fotos que se suben al mismo tiempo
   maxPhotos: 30                      // máximo de fotos por envío
 };
 /* ================================================================ */
@@ -270,7 +273,8 @@ $('btnGallery').onclick = () => $('inGallery').click();
     for (const f of e.target.files) {
       if (files.length >= CONFIG.maxPhotos) { showError(`Máximo ${CONFIG.maxPhotos} fotos por envío.`); break; }
       if (!f.type.startsWith('image/') && !/\.(heic|heif)$/i.test(f.name)) continue;
-      files.push({file:f, url:URL.createObjectURL(f)});
+      const item = {file:f, url:URL.createObjectURL(f)};
+      files.push(item); prepare(item);   // se comprime mientras el invitado sigue eligiendo
     }
     e.target.value = '';
     render();
@@ -330,11 +334,30 @@ function toBase64(blob){
   });
 }
 
-async function uploadOne(item){
-  const {blob, mime} = await compress(item.file);
-  const body = JSON.stringify({
-    guest: $('guest').value.trim(), mime, data: await toBase64(blob)
+function guessMime(f){
+  let t = (f.type || '').toLowerCase().replace('image/jpg','image/jpeg');
+  if (/^image\/(jpeg|png|webp|heic|heif|gif)$/.test(t)) return t;
+  const e = (f.name.split('.').pop() || '').toLowerCase();
+  return ({png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',gif:'image/gif'})[e] || 'image/jpeg';
+}
+
+/* Prepara (original o reducida) y convierte a base64 en segundo plano, de una en una (para no trabar el celular) */
+let prepQueue = Promise.resolve();
+function prepare(item){
+  if (!item.prep) item.prep = prepQueue = prepQueue.then(async ()=>{
+    const f = item.file;
+    if (CONFIG.keepOriginal && f.size <= CONFIG.maxOriginalMB * 1024 * 1024) {
+      return {mime: guessMime(f), data: await toBase64(f)};   // original, sin tocar
+    }
+    const {blob, mime} = await compress(f);
+    return {mime, data: await toBase64(blob)};
   });
+  return item.prep;
+}
+
+async function uploadOne(item){
+  const p = await prepare(item);
+  const body = JSON.stringify({ guest: $('guest').value.trim(), mime: p.mime, data: p.data });
   // text/plain evita el "preflight" CORS, que Apps Script no soporta
   const opts = {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body};
   try {
@@ -350,21 +373,34 @@ async function uploadOne(item){
   }
 }
 
-/* ---- Enviar ---- */
+/* ---- Enviar (varias fotos en paralelo) ---- */
 $('btnSend').onclick = async () => {
   if (!files.length) return;
   if (!/^https:\/\/script\.google\.com\//.test(CONFIG.scriptUrl)) {
     showError('Falta configurar la URL del Apps Script (ver README).'); return;
   }
-  const queue = files.slice(); const total = queue.length; let ok = 0, fail = [];
+  const queue = files.slice(); const total = queue.length; const fail = [];
+  let next = 0, done = 0;
   lastError = '';
   show('s-sending');
-  for (let i=0;i<queue.length;i++){
-    $('sendingCount').textContent = `Foto ${i+1} de ${total}`;
-    $('bar').style.width = (i/total*100)+'%';
-    const good = await uploadOne(queue[i]);
-    good ? ok++ : fail.push(queue[i]);
-    $('bar').style.width = ((i+1)/total*100)+'%';
+  const paint = () => {
+    $('sendingCount').textContent = `${done} de ${total} enviada${total>1?'s':''}`;
+    $('bar').style.width = Math.max(6, done/total*100) + '%';
+  };
+  paint();
+  async function worker(){
+    while (next < total){
+      const item = queue[next++];
+      const good = await uploadOne(item);
+      if (!good) fail.push(item);
+      done++; paint();
+    }
+  }
+  await Promise.all(Array.from({length: Math.min(CONFIG.parallel, total)}, worker));
+  if (fail.length){            // un reintento automático de las que fallaron
+    $('sendingText').textContent = 'Reintentando…';
+    const again = fail.splice(0);
+    for (const item of again){ if (!(await uploadOne(item))) fail.push(item); else { done = Math.min(total, done); } }
   }
   if (fail.length){
     // Conserva solo las que fallaron para reintentar
